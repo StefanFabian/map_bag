@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package format="3">
+  <name>map_bag_ros</name>
+  <version>0.0.0</version>
+  <description>The ROS wrapper for the map_bag library. Including nodes for saving and viewing map bags, message conversions, and integrators.</description>
+  <maintainer email="fabian@sim.tu-darmstadt.de">Stefan Fabian</maintainer>
+  <license>MIT</license>
+  <author email="fabian@sim.tu-darmstadt.de">Stefan Fabian</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>hector_math_ros</depend>
+  <depend>map_bag</depend>
+  <depend>map_bag_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>rosbag2_cpp</depend>
+  <depend>rosbag2_storage</depend>
+  <depend>rosbag2_transport</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2_eigen</depend>
+  <depend>tf2_ros</depend>
+  <depend>visualization_msgs</depend>
+  <depend>yaml-cpp</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

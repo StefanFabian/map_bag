@@ -1,0 +1,7 @@
+<library path="map_bag_rviz_plugin">
+  <class name="map_bag_rviz_plugin/MapBag"
+         type="map_bag_rviz_plugin::MapBagDisplay"
+         base_class_type="rviz_common::Display">
+    <description>Displays map_bag_msgs/MapBag messages.</description>
+  </class>
+</library>

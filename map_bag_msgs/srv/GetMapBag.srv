@@ -1,0 +1,4 @@
+---
+MapBag map_bag
+# The id of the MapBagPublisher which should stay the same for the live of the publisher, a change of this id will make subscribers reload
+uint64[4] publisher_id

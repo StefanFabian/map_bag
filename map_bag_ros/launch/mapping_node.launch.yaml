@@ -1,0 +1,17 @@
+launch:
+- arg:
+    name: "config"
+- arg:
+    name: "use_sim_time"
+    default: "false"
+
+- node:
+    pkg: map_bag_ros
+    exec: mapping_node
+    output: screen
+    param:
+    - name: "config"
+      value: "$(var config)"
+    - name: "use_sim_time"
+      value: "$(var use_sim_time)"
+    - from: $(find-pkg-share map_bag_ros)/config/mapper_params.yaml

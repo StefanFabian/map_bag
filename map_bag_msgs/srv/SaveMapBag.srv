@@ -1,0 +1,5 @@
+string file_path
+---
+bool success
+# Error message to provide additional information if success is false
+string error_message

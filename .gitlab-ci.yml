@@ -1,0 +1,35 @@
+before_script:
+  - apt-get update -qq && rosdep update
+  - echo "Install dependencies..."
+  - rosdep install --from-paths . --ignore-src -r -y
+
+stages:
+  - build
+  - test
+
+.common_build: &common_build
+  stage: build
+  script:
+    - git clone -b jazzy https://github.com/tu-darmstadt-ros-pkg/hector_math.git
+    - colcon build
+  artifacts:
+    paths:
+      - build
+      - install
+    expire_in: 1 hour
+
+.common_test: &common_test
+  stage: test
+  script:
+    - colcon test || FAILED=1
+    - colcon test-result --verbose
+    - if [ $FAILED ]; then exit 1; fi
+
+jazzy-build:
+  <<: *common_build
+  image: ros:jazzy-ros-base
+
+jazzy-test:
+  <<: *common_test
+  needs: [jazzy-build]
+  image: ros:jazzy-ros-base

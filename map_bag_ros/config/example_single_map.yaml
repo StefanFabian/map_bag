@@ -1,0 +1,46 @@
+map_frame: map
+resolution: 0.05 # Cell resolution in meters
+force_single_map: true
+
+# Clearing parameters
+clearance_min_obstacle_size: 0.02 # meters; smallest obstacle considered when clearing
+clearance_no_hits_probability: 0.99 # Confidence an obstacle would have been hit; derives the min expected hits
+
+sensors:
+  front_lidar: # Livox Mid-360
+    type: lidar
+    topic: front_lidar/points
+    # FOV bounds in radians (used for clearing)
+    horizontal_fov_min: 0.0
+    horizontal_fov_max: 6.283185 # 2*pi (full 360 deg)
+    vertical_fov_min: -0.122173 # -7 deg
+    vertical_fov_max: 0.907571 # 52 deg
+    points_per_scan: 20000
+    # Optional but recommended; specify the noise model for your sensor for better results.
+    noise_model:
+      base_variance: 0.0004 # m^2; 2 cm 1-sigma, the spec range precision at 10 m
+      # sigma_range^2 = base_variance + range_coefficient * r^2. Lidar range precision is
+      # timing-jitter dominated and near constant over range, so this stays at zero; the
+      # angular term already grows the covariance with range.
+      range_coefficient: 0.0
+      angular_noise: 0.0026 # rad; 0.15 deg spec angular precision
+      # Used only when the incoming pose carries no covariance.
+      pose_fallback:
+        sigma_0_sq: 0.01 # m^2; base position variance
+        k1: 0.001 # m^2/m^2; sigma_pose^2 = sigma_0_sq + k1 * r^2
+  back_lidar: # Ouster OS0-128; no noise_model -> defaults
+    type: lidar
+    topic: back_lidar/points
+    horizontal_fov_min: 0.0
+    horizontal_fov_max: 6.283185 # 2*pi (full 360 deg)
+    vertical_fov_min: -0.785398 # -45 deg
+    vertical_fov_max: 0.785398 # 45 deg
+    points_per_scan: 131072 # 1024 x 128 at 10 Hz
+  front_rgbd:
+    type: depth_camera
+    topic: front_rgbd/points
+    horizontal_fov_min: -0.76 # ~ -43.5 deg
+    horizontal_fov_max: 0.76
+    vertical_fov_min: -0.51 # ~ -29 deg
+    vertical_fov_max: 0.51
+    points_per_scan: 30000

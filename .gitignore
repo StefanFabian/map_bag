@@ -1,0 +1,9 @@
+.idea/
+.vscode/
+cmake-build-*/
+build/
+example_bags/bags/
+example_bags/**/*.txt
+example_bags/**/*.md
+CLAUDE.md
+AGENTS.md
